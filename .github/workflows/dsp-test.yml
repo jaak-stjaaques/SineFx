@@ -1,0 +1,14 @@
+name: dsp-test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build desktop test
+        run: gcc -O2 -Wall -o render_test tools/render_test.c dsp/sinefx_dsp.c -lm
+      - name: Each effect alone
+        run: ./render_test each
+      - name: Loudness spread across rolls
+        run: |
+          for w in 0.2 0.5 1.0; do echo "wildness $w"; ./render_test stats 200 $w; done
