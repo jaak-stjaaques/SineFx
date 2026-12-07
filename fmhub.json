@@ -1,0 +1,12 @@
+{
+  "what": "One plain sine through fourteen effects in series, then a Wasp-style 12 dB filter. You never edit an effect: every press of FX rolls the whole chain again, a new order and new settings for all fourteen, and each roll comes out about as loud as the last. WILDNESS sets how far the dice go, HISTORY brings back the last 8 rolls, SAVE keeps the ones you love. ARP, a 32-step SEQ that can roll the chain every few bars, 48 scales.",
+  "kinds": [
+    "synth",
+    "experimental"
+  ],
+  "play": "https://joakimeriksson.github.io/fm1-emu/",
+  "cheat": "https://github.com/jaak-stjaaques/SineFx/blob/main/docs/OPERATOR-MANUAL.md",
+  "image": "docs/screenshots/fx.png",
+  "color": "#5FD4C4",
+  "sounds": "presets"
+}

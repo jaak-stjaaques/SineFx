@@ -1,0 +1,65 @@
+# SINEFX: a tour of every page. tests/run_host.sh tests/scripts/tour.txt
+# boot 900, home 3000, fx 4200, fx after more rolls 5600, edit 6600, edit 2 7200, env 7800, env 2 8300, lfo 9200,
+# arp 10600, seq 13400, glo 14000
+# buttons: 0 OCT- 1 OCT+ 2 FX 3 SEL 4 ENV 5 LFO 6 EDIT 7 GLO 8 HOME 9 SAVE 10 ARP 11 SEQ 12 PLAY 13 REC
+# encoders: 0 SELECT 1 ALGORITHM 2..5 KNOB1..4 6 PRESETS
+900 shot
+1500 keys 0x80
+2600 keys 0x880
+3000 shot
+3200 keys 0
+3400 btn 2
+3500 keys 0x80
+4200 shot
+4300 keys 0
+4400 btn 2
+4600 btn 2
+4800 btn 2
+5000 keys 0x4080
+5600 shot
+5700 keys 0
+5900 btn 6
+6000 enc 4 6
+6100 keys 0x80
+6600 shot
+6700 keys 0
+6800 btn 6
+7200 shot
+7300 btn 4
+7400 keys 0x880
+7800 shot
+7900 btn 4
+8300 shot
+8350 keys 0
+8400 btn 5
+8500 btn 5
+8600 enc 4 30
+8700 keys 0x80
+9200 shot
+9300 keys 0
+9400 btn 10
+9500 btn 10
+9600 keys 0x4880
+10600 shot
+10700 keys 0
+10800 btn 13
+10900 keys 0x1
+11000 keys 0
+11100 keys 0x10
+11200 keys 0
+11300 btn 3
+11400 keys 0x80
+11500 keys 0
+11600 keys 0x400
+11700 keys 0
+11800 keys 0x80
+11900 keys 0
+11950 btn 10
+12000 btn 13
+12100 btn 11
+12200 btn 12
+13400 shot
+13500 btn 12
+13700 btn 7
+14000 shot
+14100 end

@@ -1,66 +1,59 @@
-# SineFx
+# SINEFX
 
-<img src="assets/sinefx_logo.png" width="200" alt="SineFx logo">
+<p align="center">
+  <img src="docs/screenshots/boot.png" width="320" alt="SINEFX boot screen: a sine that folds, then crushes into steps that echo away, a die on its first crest">
+  <img src="docs/screenshots/fx.png" width="320" alt="FX page: the signal path, SINE, the fourteen effects in their rolled order with a bar each, WASP">
+</p>
+<p align="center">
+  <img src="docs/screenshots/home.png" width="320" alt="HOME page: a scope on the sound, the chain as a strip of colours, WILDNESS, HISTORY, CHAIN WET, GLIDE">
+  <img src="docs/screenshots/edit.png" width="320" alt="EDIT page: the Wasp filter's curve, CUTOFF, RESONANCE, MODE, DIRT">
+</p>
 
-A firmware for the M-Vave FM-1. A plain sine wave goes through **14 audio effects in series**, then a **Wasp-style 12 dB filter**.
-You never edit the effects. Press **FX** and the whole chain is rolled again: a new order and new settings for every effect.
-The effects are the sound design.
+> [!WARNING]
+> **Not tested on a real FM‑1 yet.** SINEFX has only been tested on a computer. Install it on your FM‑1 at your own
+> risk, and keep the stock firmware or another firmware ready to flash back.
 
-```
-4 sine voices ─► 14 effects (order + settings rolled) ─► WASP filter ─► level matcher ─► out
-```
+SINEFX is **one plain sine and fourteen effects in series** on the **M‑VAVE FM‑1**, with a **Wasp‑style filter** at
+the end. You never edit an effect: **every press of FX rolls the whole chain again**, a new order and new settings for
+all fourteen. The effects are the sound design.
 
-## The effects
+- **Fourteen effects, chosen so a sine has somewhere to go**: FOLD, DRIVE, SUB, RING make harmonics; SHIFT, CRUSH,
+  VOWEL make the odd ones; PHASER, CHORUS, FLANGE, SLICE move; TAPE, REVERSE, VERB make space. The order is rolled
+  too: a reverb before the folder, a sub‑octave after the ring.
+- **WILDNESS** sets how far the dice go. **HISTORY** brings back the last 8 rolls. **SEL** locks the order (rolls change
+  only the settings); **SEL + FX** shuffles only the order.
+- **Every roll about as loud as the last**: a silent test tone measures each new chain, a leveler settles it in its
+  first moment, a limiter keeps the peaks. Measured over 40 rolls at three WILDNESS settings: a typical spread of
+  0.4 to 1.5 dB, no clicks, no DC (`tests/sound_check.py`).
+- **The Wasp**, after the whole chain: a 12 dB state‑variable filter in the manner of the Doepfer A‑124, LP > BP > HP >
+  NOTCH in one morph, its dirt, its own envelope.
+- **ARP**, a **32‑step SEQ** with **AUTO ROLL** (a new chain every few bars while it plays), **48 scales**, four voices
+  (or one, gliding).
+- **8 sounds and 8 USER slots**: SAVE keeps the sound and its whole roll. Every button has one job, one page each.
+- **Dinghy inside**: MIDI clock sync, MIDI in and out, USB audio, FM‑1 Mirror, the backup page.
 
-| Role | Effects |
-|---|---|
-| Make harmonics | FOLD (wavefolder), DRIVE, SUB (flip-flop sub-octave), RING (ring mod tuned to the note) |
-| Odd / inharmonic | SHIFT (Bode-style frequency shifter), CRUSH (bits + rate), VOWEL (formant filter) |
-| Movement | PHASER, CHORUS, FLANGE, SLICE (tempo-synced gate) |
-| Time / space | TAPE (delay with wow & flutter), REVERSE (reverse delay), VERB (small plate) |
+[Read the operator manual](docs/OPERATOR-MANUAL.md) · [Credits and licenses](LICENSING.md) · [Changelog](CHANGELOG.md)
 
-All 14 are always in the chain. A roll may leave some of them almost dry, so each roll sounds clearly different.
+**Version 0.0.1** builds as `sinefx_0.0.1.fwsc` (on the `build` branch; a tagged release: `sinefx-0.0.1.fwsc`). The
+host tests and the sound check pass. The sound costs the FM‑1 about as much as SWELL's (measured on the computer).
 
-## Pages
+## Build
 
-| Button | What it does |
-|---|---|
-| **HOME** | The signal path: SINE → the 14 effects in the current order → WASP, each with a bar showing how strongly it is set. Read only. |
-| **FX** | Press: roll a new chain. Knobs: **WILDNESS** (GENTLE … WILD, how extreme rolls can be) and **HISTORY** (go back through the last 8 rolls). |
-| **SEL** | **LOCK**: keep the current order, rolls only change the settings. **SEL + FX**: keep the settings, shuffle only the order. |
-| **EDIT** | Wasp filter: CUTOFF, RES, MODE (LP → BP → HP → NOTCH morph), DIRT, ENV amount. Sine: OCTAVE, GLIDE. |
-| **ENV** | Amp envelope and filter envelope. |
-| **LFO** | Targets: cutoff, pitch, or CHAIN WET (the whole chain at once). |
-| **ARP / SEQ / Scale** | As in the other Dinghy firmwares. |
+SINEFX builds like [Dinghy](https://github.com/zvenson/dinghy), the platform it is written on: Python 3 with Pillow,
+the JieLi toolchain (`tools/get_toolchain.sh`) and three files of the JieLi AC79 SDK, then `sh build.sh` (macOS:
+through Docker). `sh tests/run_host.sh` runs SINEFX on your computer: the screens as PNG, the sound as WAV;
+`python3 tests/sound_check.py` rolls the chain many times and checks the levels. Every push to `main` builds the
+package on GitHub and leaves it on the `build` branch.
 
-## Even volume between rolls
+## Credits
 
-1. Each effect keeps about the same level in and out (tested one by one).
-2. On each roll a silent test tone (two pitches) runs through the tone-shaping effects and sets a makeup gain.
-3. A DC blocker, then a leveler that is quick for the first 0.8 s of sound after a roll and slow afterwards, then a soft limiter (never above about −1 dBFS).
+SINEFX is written on [Dinghy](https://github.com/zvenson/dinghy) by zvenson (its platform, MIDI clock sync, MIDI, mirror
+and backup kit), which carries the [Felucca](https://github.com/hugelton/Felucca) and
+[SLOOP](https://github.com/isod89/sloop-fm1) platform work, as [SWELL](https://github.com/jaak-stjaaques/Swell) has it.
+The scales and the look of the pages come from SWELL, [LOOPHEADS](https://github.com/jaak-stjaaques/LOOPHEADS-public),
+[BUOY](https://github.com/jaak-stjaaques/BUOY) and [PLUMB](https://github.com/jaak-stjaaques/Plumb). The screen font is
+[IBM Plex Mono](https://github.com/IBM/plex). The filter is modelled on the Doepfer A‑124 Wasp; the frequency shifter
+uses Olli Niemitalo's all‑pass Hilbert pairs.
 
-Measured over 200 rolls of the same phrase (`tools/render_test stats 200 <wildness>`):
-
-| Wildness | Without matching (range) | With matching (range / typical spread) |
-|---|---|---|
-| 0.2 | 24.6 dB | 4.1 dB / 0.5 dB |
-| 0.5 | 24.0 dB | 4.6 dB / 0.5 dB |
-| 1.0 | 29.5 dB | 8.7 dB / 1.2 dB* |
-
-\* The few quieter WILD rolls are heavily sliced rhythms: they measure lower on average because of the gaps between hits.
-
-## Status
-
-- [x] Sound engine: `dsp/sinefx_dsp.c` (portable C, no malloc, ~86 KB RAM incl. 8-roll history; long delays at half rate, int16 buffers)
-- [x] Desktop test: `tools/render_test.c`
-- [x] Logo: `assets/sinefx_logo.svg`
-- [ ] Port onto the Dinghy platform (GUI, buttons, ARP/SEQ/scales, CI build of `sinefx_0.0.1.fwsc`)
-
-## Desktop test
-
-```
-gcc -O2 -o render_test tools/render_test.c dsp/sinefx_dsp.c -lm
-./render_test stats 200 0.5          # loudness spread over 200 rolls
-./render_test each                   # each effect alone vs dry
-./render_test demo demo.wav 12 0.6   # 12 rolls, 4 s each
-```
+The firmware is distributed under [GPL-3.0-only](LICENSE). The [full credits](LICENSING.md) keep the upstream notices
+and list the separately licensed assets.
