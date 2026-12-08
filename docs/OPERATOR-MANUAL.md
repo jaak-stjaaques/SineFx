@@ -1,6 +1,6 @@
 # SINEFX operator manual
 
-SINEFX 0.0.1 for the M‑VAVE FM‑1. One plain sine, fourteen effects in series, a Wasp filter at the end.
+SINEFX 0.0.1 for the M‑VAVE FM‑1.
 
 ## The idea in one minute
 
