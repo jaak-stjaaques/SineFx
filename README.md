@@ -10,8 +10,7 @@
 </p>
 
 > [!WARNING]
-> **Not tested on a real FM‑1 yet.** SINEFX has only been tested on a computer. Install it on your FM‑1 at your own
-> risk, and keep the stock firmware or another firmware ready to flash back.
+> Tested on a real FM‑1, but use at your own risk.
 
 SINEFX is **one plain sine and fourteen effects in series** on the **M‑VAVE FM‑1**, with a **Wasp‑style filter** at
 the end. You never edit an effect: **every press of FX rolls the whole chain again**, a new order and new settings for
