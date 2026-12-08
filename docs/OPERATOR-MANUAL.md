@@ -73,30 +73,46 @@ The new chain fades in over 12 ms; the old one's echoes are cleared.
 
 ## The pages
 
+<p align="center"><img src="screenshots/home.png" width="320" alt="HOME: a scope on the sound, the chain as a strip of colours; WILDNESS, HISTORY, CHAIN WET and GLIDE"></p>
+
 **HOME** — 1 WILDNESS · 2 HISTORY · 3 CHAIN WET (how much of the chain, against the plain sine) · 4 GLIDE
+
+<p align="center"><img src="screenshots/fx.png" width="320" alt="FX: the signal path, SINE, the fourteen effects in their rolled order with a bar each, WASP"></p>
 
 **FX** — the signal path: SINE, the fourteen in their order (1 to 14, two columns), WASP. 1 WILDNESS · 2 HISTORY ·
 3 WET · 4 ORDER (FREE or LOCKED)
+
+<p align="center"><img src="screenshots/edit.png" width="320" alt="EDIT: the Wasp filter's curve; CUTOFF, RESONANCE, MODE and DIRT"> <img src="screenshots/edit2.png" width="320" alt="EDIT 2: ENV AMOUNT, KEY TRACK and VOICES"></p>
 
 **EDIT (the Wasp)** — 1 CUTOFF (20 Hz to 9.5 kHz) · 2 RESONANCE · 3 MODE: LP, then morphing to BP, HP and NOTCH
 (LP>BP 40% is between the two) · 4 DIRT, the overdrive inside the filter, as the A-124's CMOS inverters. The picture
 is the filter's curve as it is now, its envelope and LFO in it.
 **EDIT 2** — 1 ENV AMOUNT (−100 .. +100 %) · 2 KEY TRACK · 3 VOICES (1: mono, glides from note to note)
 
+<p align="center"><img src="screenshots/env.png" width="320" alt="ENV VOICES: the voices' envelope"> <img src="screenshots/env2.png" width="320" alt="ENV WASP: the Wasp's envelope, again on every new note"></p>
+
 **ENV** — the voices: ATTACK, DECAY, SUSTAIN, RELEASE. **ENV 2** — the Wasp's: it starts again on every new note and
 lets go when no key is held.
+
+<p align="center"><img src="screenshots/lfo.png" width="320" alt="LFO: the wave; TARGET, RATE, DEPTH and SHAPE"></p>
 
 **LFO** — 1 TARGET: CUTOFF, PITCH, CHAIN WET, VOLUME, RESONANCE · 2 RATE · 3 DEPTH · 4 SHAPE: SINE, TRIANGLE, SQUARE,
 RANDOM. Turning DEPTH up switches it on.
 
+<p align="center"><img src="screenshots/arp.png" width="320" alt="ARP ON: the pattern going up; PATTERN, RATE, RANGE and GATE"></p>
+
 **ARP** — 1 PATTERN: UP, DOWN, UP DOWN, RANDOM, AS PLAYED · 2 RATE · 3 RANGE (1 to 3 octaves) · 4 GATE. Hold keys:
 it plays them on the tempo (or the MIDI clock's).
+
+<p align="center"><img src="screenshots/seq.png" width="320" alt="SEQ: the recorded steps; RATE, GATE, LENGTH and AUTO ROLL"></p>
 
 **SEQ** — 32 steps, a note each.
 - **REC** while stopped: each key is the next step; **SEL** is a rest; REC again: done.
 - **REC** while playing: the keys you play replace the step that sounds.
 - **PLAY** plays it. 1 RATE (1/8, 1/16, 1/32) · 2 GATE · 3 LENGTH (shorter trims; longer brings steps back) ·
   4 **AUTO ROLL**: a new roll every 1, 2, 4 or 8 bars while it plays (LOCK still holds the order).
+
+<p align="center"><img src="screenshots/glo.png" width="320" alt="GLO: the key and scale on a keyboard; KEY, SCALE, TEMPO and OCTAVE"> <img src="screenshots/glo2.png" width="320" alt="GLO 2: MIDI CH and SYNC"></p>
 
 **GLO** — 1 KEY · 2 SCALE (48, from CHROMATIC to the ragas; the keys snap to it, the key LEDs glow its notes) ·
 3 TEMPO · 4 OCTAVE. **GLO 2** — MIDI CH (OMNI or 1–16) · SYNC (AUTO follows a MIDI clock; INTERNAL ignores it).
