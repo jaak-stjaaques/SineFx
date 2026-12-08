@@ -6,7 +6,7 @@
   ],
   "play": "https://joakimeriksson.github.io/fm1-emu/",
   "cheat": "https://github.com/jaak-stjaaques/SineFx/blob/main/docs/OPERATOR-MANUAL.md",
-  "image": "docs/screenshots/fx.png",
+  "image": "docs/fmhub-card.png",
   "color": "#5FD4C4",
   "sounds": "presets"
 }
